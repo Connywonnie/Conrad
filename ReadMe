@@ -1,0 +1,31 @@
+# SmartSimmer 
+ 
+## What It Does & Who It's For 
+Cooking and grocery shopping are easy to overlook when you're busy or adjusting to a new area. SmartSimmer is designed to solve that problem by helping you quickly find affordable local deals and simple meals that fit your schedule. 
+ 
+It is built for busy students and newcomers—such as students in the Carleton University / Ottawa area—who need fast, budget-friendly meals and nearby store discounts without overcomplicating planning. 
+ 
+* **10 Minute Dish:** Browse quick recipes cooking in 10 minutes or less, filter by dietary/allergy/religious needs, sort meals, and save favorites. 
+* **Grocery Store:** View nearby grocery deals within a user-set radius on a local map alongside a matching list of store offers. 
+* **Money Tracker:** Track food spending across **Groceries** and **Dining Out** against a monthly budget and log new expenses. 
+* **Profile:** Manage email reminders, optional BMI calorie suggestions, feedback, and contact details. 
+ 
+## Codebase Structure 
+SmartSimmer is a client-side web app built with three core files: 
+ 
+* **`index.html`:** Semantic HTML5 structure containing the navigation header, all views (`Home`, `10 Minute Dish`, `Dish Detail`, `Grocery Store`, `Money Tracker`, `Profile`, `404`), and inline SVG map/icons. 
+* **`style.css`:** Visual design system (teal `#0E6B63` and apricot `#EEA463` palette), layout grids/flexbox rules, and view-switching styles. 
+* **`script.js`:** Front-end view switching, recipe filtering/sorting, map radius and deal filtering, budget/expense calculations, and form handling. 
+ 
+## External Libraries & APIs 
+* **None (Vanilla Stack):** Built with plain HTML5, CSS3, and JavaScript—no external JS/CSS frameworks or live backend APIs. 
+* **Media:** Recipe photos load over HTTPS from **Unsplash** (`images.unsplash.com`); custom mascot graphics rely on built-in emoji/SVG fallbacks rather than uploaded image files. 
+ 
+## Known Issues & Limitations 
+* **Static Map:** You cannot pan, zoom, or drag the Grocery Store map—only adjust the search radius value/presets to filter pins and deals. 
+* **Limited Dish Selection:** Only a small, hardcoded set of 10-minute dishes is included, so strict filter combinations can leave few or no results. 
+* **Budget & Script Quirks:** Editing the monthly budget, keeping calculations accurate across all handlers, or adding extra JS features can break tab switching if duplicate event listeners or syntax/runtime errors exist in `script.js`. 
+* **No Data Persistence:** Refreshing the page resets saved dishes, added spending, and profile edits because there is no database or `localStorage`. 
+ 
+
+ 

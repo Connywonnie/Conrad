@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSimmer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<img
+  src="images/logo.jpeg"
+  alt="SmartSimmer logo"
+  class="mascot-img"
+  data-fallback="logo"
+  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+/>
+<body>
+  <!--
+    Project: SmartSimmer Web Application
+    Author: Conrad Tran (Student ID: 101411055)
+  Gemeni Used 
+  -->
+
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Tab Stop 1: Brand Logo & Title (Returns to Home) -->
+      <a href="#home" class="brand-link" data-page="home" aria-label="SmartSimmer Home">
+        <div class="logo-badge">
+          <img
+            src=""
+            alt=""
+            class="mascot-img"
+            data-fallback="logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="svg-fallback logo-fallback" aria-hidden="true">🦦</span>
+        </div>
+        <h1 class="brand-title">SmartSimmer</h1>
+      </a>
+
+      <!-- Primary Navigation Bar -->
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#dishes" class="nav-link" data-page="dishes">10 Minute Dish</a>
+
+        <div class="nav-dropdown" id="groceryDropdownWrapper">
+          <div class="nav-dropdown-trigger-group">
+            <a href="#grocery" class="nav-link" data-page="grocery">Grocery Store</a>
+            <button
+              type="button"
+              class="dropdown-caret-btn"
+              id="groceryDropdownBtn"
+              aria-expanded="false"
+              aria-controls="groceryDropdownMenu"
+              aria-label="Toggle Grocery Store submenu"
+            >
+              ▽
+            </button>
+          </div>
+          <div class="dropdown-menu" id="groceryDropdownMenu" role="menu">
+            <a href="#money-tracker" class="dropdown-item" data-page="money-tracker" role="menuitem">
+              Money Tracker
+            </a>
+          </div>
+        </div>
+
+        <a href="#profile" class="nav-link" data-page="profile">Profile</a>
+
+        <form class="header-search-form" id="headerSearchForm" role="search">
+          <label for="siteSearchInput" class="sr-only">Search recipes and grocery deals</label>
+          <input
+            type="search"
+            id="siteSearchInput"
+            class="header-search-input"
+            placeholder="Search dishes or deals..."
+            aria-label="Search recipes and grocery deals"
+          />
+          <button type="submit" class="search-icon-btn" aria-label="Submit search">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="17" cy="11" r="8.5" fill="#D9D9D9" stroke="#1A1A1A" stroke-width="2.5" />
+              <line x1="10.5" y1="17.5" x2="3.5" y2="25.5" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-container">
+    <!-- ==================== 1. HOME PAGE VIEW ==================== -->
+    <section id="view-home" class="page-view active" aria-labelledby="homeGoalHeading">
+      <div class="home-grid">
+        <div class="home-left">
+          <figure class="featured-dish-figure">
+            <img
+              src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80"
+              alt="Chef pointing to a crispy chicken sandwich with seasoned fries on a plate"
+              class="featured-dish-img"
+            />
+            <figcaption class="popular-dish-pill">
+              This dish is one of our most popular choices for cooking: the <strong>Nick DiGiovanni Chicken Sandwich</strong>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="home-right">
+          <div class="goal-speech-card">
+            <h2 id="homeGoalHeading" class="card-heading">Our Goal</h2>
+            <p class="card-body-text">
+              Cooking and grocery shopping are easy to overlook when you're busy or adjusting to a new area.
+              SmartSimmer is designed to solve that problem by helping you quickly find affordable local deals
+              and simple meals that fit your schedule.
+            </p>
+
+            <h2 class="card-heading">Brief Information</h2>
+            <ul class="brief-info-list">
+              <li>
+                <strong>10 Minute Dish:</strong> Browse quick recipes tailored to your needs that cook in 10 minutes or less.
+              </li>
+              <li>
+                <strong>Grocery Store:</strong> Find nearby grocery deals and track your budget with the built-in money tracker.
+              </li>
+              <li>
+                <strong>Profile:</strong> Manage email reminders, BMI tracking, feedback, and contact options.
+              </li>
+            </ul>
+            <div class="speech-tail" aria-hidden="true"></div>
+          </div>
+
+          <div class="home-mascot-peek">
+            <img
+              src=""
+              alt="Ollie the Otter wearing a white chef hat peeking cheerfully from the corner"
+              class="mascot-peek-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="peeking-otter-badge" aria-hidden="true">
+              <span class="chef-hat-emoji">👨‍🍳</span>
+              <span class="otter-emoji">🦦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 10 MINUTE DISH GRID VIEW ==================== -->
+    <section id="view-dishes" class="page-view" aria-labelledby="dishesPageHeading">
+      <div class="sidebar-layout">
+        <aside class="apricot-sidebar" aria-label="Dietary and Allergy Filters">
+          <h2 class="sidebar-heading">Filters</h2>
+
+          <div class="filter-group">
+            <label class="checkbox-row main-filter">
+              <input type="checkbox" id="filterResetCheckbox" />
+              <span>Filter Reset</span>
+            </label>
+
+            <label class="checkbox-row main-filter">
+              <input type="checkbox" class="dish-filter" value="vegan" />
+              <span>Vegan</span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-subheading">Allergy (Exclude)</p>
+            <div class="filter-two-col">
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="egg" />
+                <span>Egg</span>
+              </label>
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="nut" />
+                <span>Nut</span>
+              </label>
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="milk" />
+                <span>Milk</span>
+              </label>
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="wheat" />
+                <span>Wheat</span>
+              </label>
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="soy" />
+                <span>Soy</span>
+              </label>
+              <label class="checkbox-row sub-filter">
+                <input type="checkbox" class="allergy-filter" value="fish" />
+                <span>Fish</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-subheading">Religious Diet</p>
+            <label class="checkbox-row sub-filter">
+              <input type="checkbox" class="diet-filter" value="halal" />
+              <span>Halal</span>
+            </label>
+            <label class="checkbox-row sub-filter">
+              <input type="checkbox" class="diet-filter" value="kosher" />
+              <span>Kosher</span>
+            </label>
+            <label class="checkbox-row sub-filter">
+              <input type="checkbox" class="diet-filter" value="hindu" />
+              <span>Hindu</span>
+            </label>
+            <label class="checkbox-row sub-filter">
+              <input type="checkbox" class="diet-filter" value="buddhist" />
+              <span>Buddhist</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="content-area">
+          <div class="dishes-toolbar">
+            <h2 id="dishesPageHeading" class="section-heading">10 Minute Dishes</h2>
+            <div class="toolbar-controls">
+              <label for="dishSortSelect" class="toolbar-label">
+                Sort by:
+                <select id="dishSortSelect" class="sort-select">
+                  <option value="popular">Popular</option>
+                  <option value="fastest">Fastest</option>
+                  <option value="lowest-cost">Lowest Cost</option>
+                </select>
+              </label>
+
+              <button
+                type="button"
+                id="toggleSavedBtn"
+                class="saved-filter-btn"
+                aria-pressed="false"
+              >
+                Saved: <span id="savedHeartIcon" aria-hidden="true">♡</span> (<span id="savedCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div id="dishGrid" class="dish-grid" role="list"></div>
+          <p id="noDishesMessage" class="empty-state-msg" hidden>
+            No dishes match your active filters. Click <strong>Filter Reset</strong> to see all 10-minute meals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2B. SINGLE DISH RECIPE DETAIL VIEW ==================== -->
+    <section id="view-dish-detail" class="page-view" aria-labelledby="detailDishTitle">
+      <div class="sidebar-layout">
+        <aside class="apricot-sidebar detail-sidebar" aria-label="Recipe Navigation">
+          <button type="button" id="backToDishesBtn" class="apricot-outline-btn">
+            ← Back to All Dishes
+          </button>
+          <div class="sidebar-mascot-box">
+            <img
+              src=""
+              alt="Ollie the Otter stirring a steaming cooking pot"
+              class="sidebar-mascot-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="mascot-card-fallback" aria-hidden="true">🦦🍲</div>
+          </div>
+        </aside>
+
+        <div class="content-area dish-detail-content">
+          <div class="detail-hero-banner">
+            <img id="detailHeroImg" src="" alt="" class="detail-hero-img" />
+            <div class="detail-hero-overlay">
+              <h2 id="detailDishTitle" class="detail-title">Dish Name</h2>
+              <p id="detailDishMeta" class="detail-meta">8 mins • $4.50 • Halal</p>
+            </div>
+          </div>
+
+          <div class="detail-bottom-grid">
+            <div class="detail-col">
+              <h3 class="detail-col-heading">Recipe</h3>
+              <ul id="detailIngredientsList" class="detail-list"></ul>
+            </div>
+
+            <div class="detail-col">
+              <h3 class="detail-col-heading">Step by Step</h3>
+              <ol id="detailStepsList" class="detail-list numbered"></ol>
+            </div>
+
+            <div class="detail-col detail-side-col">
+              <img id="detailSecondaryImg" src="" alt="" class="detail-secondary-img" />
+              <button type="button" id="detailSaveBtn" class="primary-teal-btn">
+                Save to Favorites ♡
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GROCERY STORE VIEW ==================== -->
+    <section id="view-grocery" class="page-view" aria-labelledby="groceryDealsHeading">
+      <div class="grocery-layout">
+        <div class="grocery-left">
+          <div class="map-frame" role="region" aria-label="Local grocery deals map with adjustable radius">
+            <svg id="groceryMapSvg" viewBox="0 0 600 360" class="ottawa-map-svg" aria-label="Map showing grocery deal pins within selected radius">
+              <rect width="600" height="360" fill="#F2EFE9" />
+              <path d="M0,120 Q110,100 130,220 L80,360 L0,360 Z" fill="#DCE8C8" />
+              <path d="M230,150 Q280,140 295,210 L240,240 Z" fill="#DCE8C8" />
+              <path d="M90,0 Q130,90 155,160 T135,360" fill="none" stroke="#9CC2E6" stroke-width="18" />
+              <path d="M350,0 Q330,120 310,200 T210,360" fill="none" stroke="#9CC2E6" stroke-width="16" />
+              <line x1="0" y1="90" x2="600" y2="110" stroke="#FFFFFF" stroke-width="6" />
+              <line x1="210" y1="0" x2="275" y2="360" stroke="#F8D58B" stroke-width="7" />
+              <line x1="120" y1="260" x2="600" y2="230" stroke="#FFFFFF" stroke-width="5" />
+
+              <text x="24" y="210" fill="#5D7448" font-size="13" font-family="sans-serif">Central Experimental Farm</text>
+              <text x="285" y="95" fill="#666666" font-size="12" font-family="sans-serif">Old Ottawa South</text>
+              <text x="175" y="200" fill="#2B5B84" font-size="13" font-weight="bold" font-family="sans-serif">Carleton</text>
+
+              <circle
+                id="mapRadiusCircle"
+                cx="225"
+                cy="175"
+                r="85"
+                fill="#4285F4"
+                fill-opacity="0.18"
+                stroke="#2563EB"
+                stroke-width="2.5"
+              />
+
+              <circle cx="225" cy="175" r="8" fill="#1A73E8" stroke="#FFFFFF" stroke-width="2.5" />
+              <g id="mapDealPinsGroup"></g>
+            </svg>
+          </div>
+
+          <div class="radius-pill-slider">
+            <label for="radiusSlider">Radius:</label>
+            <input
+              type="range"
+              id="radiusSlider"
+              class="teal-range-slider"
+              min="0.5"
+              max="5"
+              step="0.1"
+              value="1"
+              aria-label="Search radius in kilometers"
+            />
+            <span id="radiusValueText" class="radius-value-text">1 km</span>
+          </div>
+
+          <div class="grocery-mascot-wrap">
+            <img
+              src=""
+              alt="Ollie the Otter holding grocery bags"
+              class="grocery-mascot-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="mascot-card-fallback" aria-hidden="true">🦦🛍️</span>
+          </div>
+        </div>
+
+        <div class="grocery-right">
+          <div class="deals-apricot-card">
+            <h2 id="groceryDealsHeading" class="card-heading">
+              List of Deal with <span id="dealRadiusLabel">1km</span>
+            </h2>
+            <ul id="groceryDealsList" class="deals-list"></ul>
+            <button type="button" id="expandRadiusBtn" class="expand-radius-link">
+              Expand Radius to see more
+            </button>
+          </div>
+
+          <div class="grocery-bottom-action">
+            <a href="#money-tracker" class="money-tracker-pill-btn" data-page="money-tracker">
+              Money Tracker
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MONEY TRACKER VIEW ==================== -->
+    <section id="view-money-tracker" class="page-view" aria-labelledby="moneyTrackerHeading">
+      <div class="money-tracker-grid">
+        <div class="tracker-left">
+          <h2 id="moneyTrackerHeading" class="section-heading">Money Tracker</h2>
+
+          <div class="budget-circle" role="region" aria-label="Total spending and monthly budget">
+            <span class="budget-amount-top" id="trackerSpentDisplay">$142.50</span>
+            <div class="budget-divider" aria-hidden="true"></div>
+            <span class="budget-amount-bottom" id="trackerLimitDisplay">$250.00</span>
+            <span class="budget-caption" id="trackerRemainingText">$107.50 left in budget</span>
+          </div>
+
+          <form id="setBudgetForm" class="budget-set-form">
+            <label for="budgetLimitInput" class="mini-form-title">Set Monthly Budget ($):</label>
+            <div class="mini-form-row">
+              <input
+                type="number"
+                id="budgetLimitInput"
+                class="mini-input"
+                value="250.00"
+                min="1"
+                step="0.01"
+                required
+              />
+              <button type="submit" class="primary-teal-btn">Update Budget</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tracker-vertical-line" aria-hidden="true"></div>
+
+        <div class="tracker-right">
+          <div class="spent-breakdown-card">
+            <h3 class="card-heading">Spent Breakdown</h3>
+            <p class="breakdown-row">
+              <strong>Total Spent:</strong> <span id="breakdownTotal">$142.50</span>
+            </p>
+            <p class="breakdown-row">
+              <strong>Groceries:</strong> <span id="breakdownGroceries">$98.00</span>
+            </p>
+            <p class="breakdown-row">
+              <strong>Dining Out:</strong> <span id="breakdownDining">$44.50</span>
+            </p>
+
+            <form id="addExpenseForm" class="expense-mini-form">
+              <h4 class="mini-form-title">Add Spending</h4>
+              <div class="mini-form-row">
+                <label for="expenseCategory" class="sr-only">Spending Category</label>
+                <select id="expenseCategory" class="mini-input">
+                  <option value="groceries">Groceries</option>
+                  <option value="dining">Dining Out</option>
+                </select>
+
+                <label for="expenseAmount" class="sr-only">Amount Spent</label>
+                <input
+                  type="number"
+                  id="expenseAmount"
+                  class="mini-input"
+                  placeholder="Amount ($)"
+                  step="0.01"
+                  min="0.01"
+                  required
+                />
+
+                <button type="submit" class="primary-teal-btn">Add</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="tracker-mascot-center">
+          <img
+            src=""
+            alt="Ollie the Otter holding cash"
+            class="tracker-mascot-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="mascot-card-fallback" aria-hidden="true">🦦💵</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROFILE HUB VIEW ==================== -->
+    <section id="view-profile" class="page-view" aria-labelledby="profileSectionHeading">
+      <div class="sidebar-layout">
+        <aside class="apricot-sidebar profile-sidebar" aria-label="Profile Sections">
+          <button
+            type="button"
+            class="sidebar-menu-icon"
+            id="profileSidebarToggle"
+            aria-label="Toggle Profile Menu"
+            aria-expanded="true"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav class="profile-subnav" id="profileSubnav">
+            <button type="button" class="profile-tab-btn active" data-subtab="edit-profile">Profile</button>
+            <button type="button" class="profile-tab-btn" data-subtab="reminder">Reminder</button>
+            <button type="button" class="profile-tab-btn" data-subtab="bmi">BMI</button>
+            <button type="button" class="profile-tab-btn" data-subtab="feedback">Feed Back</button>
+            <button type="button" class="profile-tab-btn" data-subtab="contact">Contact</button>
+          </nav>
+        </aside>
+
+        <div class="content-area profile-content-area">
+          <div id="subtab-edit-profile" class="profile-subtab active">
+            <h2 id="profileSectionHeading" class="section-heading">Edit Profile</h2>
+
+            <form id="editProfileForm" class="profile-form" novalidate>
+              <div class="form-row-single">
+                <label for="profileName" class="field-label">Name</label>
+                <input type="text" id="profileName" class="underline-input" value="Conrad Tran" required />
+              </div>
+
+              <div class="form-row-two-col">
+                <div class="field-col">
+                  <label for="profileEmail" class="field-label">Email</label>
+                  <span class="field-hint">Enter a valid, eg name@domain</span>
+                  <input type="email" id="profileEmail" class="underline-input" value="conrad@smartsimmer.ca" required />
+                </div>
+
+                <div class="field-col">
+                  <label for="profileConfirmEmail" class="field-label">Confirm Email</label>
+                  <span class="field-hint">&nbsp;</span>
+                  <input type="email" id="profileConfirmEmail" class="underline-input" value="conrad@smartsimmer.ca" required />
+                </div>
+              </div>
+
+              <div class="form-row-two-col">
+                <div class="field-col">
+                  <label for="profilePassword" class="field-label">Password</label>
+                  <input type="password" id="profilePassword" class="underline-input" value="Simmer#2026" required />
+                </div>
+
+                <div class="field-col">
+                  <label for="profileConfirmPassword" class="field-label">Confirm Password</label>
+                  <input type="password" id="profileConfirmPassword" class="underline-input" value="Simmer#2026" required />
+                </div>
+              </div>
+
+              <p class="password-rule-note">Password Requires 8 letters, 1 number and 1 symbol</p>
+              <p id="profileFormStatus" class="form-status-msg" role="status" aria-live="polite"></p>
+
+              <div class="form-action-pills">
+                <button type="button" id="cancelProfileBtn" class="apricot-pill-btn">Cancel</button>
+                <button type="submit" class="apricot-pill-btn">Saves Changes</button>
+              </div>
+            </form>
+
+            <img
+              src=""
+              alt="Ollie the Otter using a laptop"
+              class="profile-corner-mascot"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <div id="subtab-reminder" class="profile-subtab">
+            <h2 class="section-heading">Reminder</h2>
+
+            <div class="toggle-list">
+              <div class="toggle-item">
+                <span class="toggle-label-text" id="promoLabel">Promotion</span>
+                <label class="teal-switch">
+                  <input type="checkbox" checked aria-labelledby="promoLabel" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-item">
+                <span class="toggle-label-text" id="eatLabel">Reminder to Eat</span>
+                <label class="teal-switch">
+                  <input type="checkbox" checked aria-labelledby="eatLabel" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-item">
+                <span class="toggle-label-text" id="spentLabel">Reminder on how much you spent</span>
+                <label class="teal-switch">
+                  <input type="checkbox" aria-labelledby="spentLabel" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <img
+              src=""
+              alt="Helper otter holding a reminder checklist"
+              class="profile-corner-mascot wide"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <div id="subtab-bmi" class="profile-subtab">
+            <div class="bmi-header-row">
+              <h2 class="section-heading">BMI</h2>
+              <div class="bmi-info-banner">
+                <span class="info-circle-icon" aria-hidden="true">i</span>
+                <p>Used only to suggest daily calorie targets for your 10-minute meals. Optional and private.</p>
+              </div>
+            </div>
+
+            <form id="bmiForm" class="bmi-form">
+              <div class="form-row-single">
+                <label for="bmiHeight" class="field-label">Height (FT)</label>
+                <input type="number" id="bmiHeight" class="underline-input" placeholder="5.9" step="0.1" value="5.9" />
+              </div>
+
+              <div class="form-row-single">
+                <label for="bmiWeight" class="field-label">Weight (LBS)</label>
+                <input type="number" id="bmiWeight" class="underline-input" placeholder="155" value="155" />
+              </div>
+
+              <div class="form-row-single">
+                <label for="bmiGender" class="field-label">Gender</label>
+                <input type="text" id="bmiGender" class="underline-input" placeholder="Male" value="Male" />
+              </div>
+
+              <div class="form-action-pills">
+                <button type="submit" class="apricot-pill-btn">Calculate</button>
+              </div>
+              <p id="bmiResultOutput" class="form-status-msg" role="status" aria-live="polite">
+                Estimated BMI: <strong>22.9</strong> • Suggested daily target: <strong>2,250 kcal</strong>
+              </p>
+            </form>
+
+            <img
+              src=""
+              alt="Helper otter measuring Ollie's height"
+              class="profile-corner-mascot wide"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <div id="subtab-feedback" class="profile-subtab">
+            <h2 class="section-heading">Feed Back</h2>
+
+            <form id="feedbackForm" class="feedback-form">
+              <label for="feedbackTextarea" class="sr-only">Feedback message</label>
+              <textarea
+                id="feedbackTextarea"
+                class="apricot-feedback-box"
+                placeholder="Share feedback on SmartSimmer..."
+                required
+              ></textarea>
+
+              <div class="form-action-pills">
+                <button type="button" id="discardFeedbackBtn" class="apricot-pill-btn">Discard</button>
+                <button type="submit" class="apricot-pill-btn">Submit</button>
+              </div>
+              <p id="feedbackStatus" class="form-status-msg" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div id="subtab-contact" class="profile-subtab">
+            <h2 class="section-heading">Contact</h2>
+
+            <div class="contact-details-block">
+              <p class="contact-line"><strong>Email:</strong> support@smartsimmer.ca</p>
+              <p class="contact-line"><strong>Phone:</strong> 613-555-0194</p>
+            </div>
+
+            <img
+              src=""
+              alt="Ollie the Otter cooking"
+              class="profile-corner-mascot"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 404 VIEW ==================== -->
+    <section id="view-404" class="page-view" aria-labelledby="notFoundHeading">
+      <div class="content-area">
+        <h2 id="notFoundHeading" class="section-heading">Page Not Found</h2>
+        <p>That view wasn't found. Head back to <a href="#home" data-page="home">Home</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Terms of Service, © 2026, SmartSimmer, CopyRight</p>
+  </footer>
+</body>
+</html>
